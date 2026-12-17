@@ -23,4 +23,20 @@ vim.opt.spell = true
 vim.wo.wrap = false
 
 -- Enables copying and pasting outside of neovim
-vim.api.nvim_set_option("clipboard", "unnamedplus")
+-- vim.api.nvim_set_option("clipboard", "unnamedplus")
+
+vim.g.clipboard = {
+  name = "termux",
+  copy = { 
+    ["+"] = { "/data/data/com.termux/files/usr/bin/termux-clipboard-set" },
+    ["*"] = { "/data/data/com.termux/files/usr/bin/termux-clipboard-set" },
+  },
+  paste = { 
+    ["+"] = { "/data/data/com.termux/files/usr/bin/termux-clipboard-get" },
+    ["*"] = { "/data/data/com.termux/files/usr/bin/termux-clipboard-get" },
+  },
+  cache_enabled = true,
+}
+
+vim.opt.clipboard = "unnamedplus"
+

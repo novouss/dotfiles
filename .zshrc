@@ -11,8 +11,8 @@ plugins=(
 	zsh-syntax-highlighting
 )
 
-source $ZSH/plugins/sudo/sudo.plugin.zsh
-source $ZSH/oh-my-zsh.sh
+export LANG=en_US.UTF-8
+export LC_ALL=en_US.UTF-8   
 
 if [[ -n $SSH_CONNECTION ]]; then
   export EDITOR="vim"
@@ -22,7 +22,7 @@ fi
 
 alias ll="ls -alF"
 alias la="ls -A"
-alias l="ls -CF"
+alias ls="ls -CF"
 
 alias grep="grep --color=auto"
 
