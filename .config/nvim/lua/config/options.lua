@@ -11,7 +11,9 @@ vim.opt.number = true
 vim.opt.relativenumber = true
 
 -- Enables status columns
-vim.opt.statuscolumn = "%s%{v:lnum}"
+vim.opt.statuscolumn = "%s%=%{v:relnum?v:relnum:v:lnum} "
+vim.opt.relativenumber = true
+vim.opt.number = true
 
 -- Enables cursor line
 vim.opt.cursorline = true
@@ -26,11 +28,11 @@ vim.wo.wrap = false
 
 vim.g.clipboard = {
   name = "osc52",
-  copy = { 
+  copy = {
     ["+"] = require("vim.ui.clipboard.osc52").copy("+"),
     ["*"] = require("vim.ui.clipboard.osc52").copy("*"),
   },
-  paste = { 
+  paste = {
     ["+"] = require("vim.ui.clipboard.osc52").paste("+"),
     ["*"] = require("vim.ui.clipboard.osc52").paste("*"),
   },
@@ -38,4 +40,3 @@ vim.g.clipboard = {
 }
 
 vim.opt.clipboard = "unnamedplus"
-
